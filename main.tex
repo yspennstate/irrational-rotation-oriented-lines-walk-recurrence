@@ -1,0 +1,211 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\1}{\mathbf{1}}
+
+\title[Half-circle orientations]{Recurrence of the planar walk on lines oriented by an irrational rotation}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Orient the horizontal line at height $n$ of $\Z^2$ to the right if $\{x+n\alpha\}<1/2$ and to the left otherwise, where $\alpha$ is irrational, and let a walker step up, down, or along the orientation of its line with probability $1/3$ each. Guillotin-Plantard and Le Ny expected recurrence or transience to depend on the Diophantine type of $\alpha$, and the question for the phase $x=0$ is recorded by Bou-Rabee and Peres. We give, for every irrational $\alpha$ and every phase $x$, a necessary and sufficient criterion for recurrence in terms of the continued fraction of $\alpha$: a series whose $k$-th term depends only on the partial quotients up to $a_{k+1}$ and on the sum of $a_{j+1}^2$ over the indices $j<k$ with odd denominator $q_j$. It produces explicit angles of each type: for $a_1=1$ and $a_j=2\lceil j^s\rceil$, $j\ge2$, the walk is recurrent for $0\le s\le1/2$ and transient for $s>1/2$, at every phase.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Random walks on oriented lattices were introduced by Campanino and Petritis~\cite{CP03}. Each horizontal line $\{y=n\}$ of $\Z^2$ carries an orientation $\epsilon_n\in\{\pm1\}$; a walker at $(m,n)$ moves to $(m,n\pm1)$ with probability $1/3$ each, and to $(m+\epsilon_n,n)$ with probability $1/3$. For alternating orientations the walk is recurrent and for independent uniform orientations it is transient~\cite{CP03}. Guillotin-Plantard and Le Ny~\cite{GPLN07} considered orientations given by an irrational rotation,
+\[
+ \epsilon_n=f(x+n\alpha),\qquad f=2\cdot\1_{[0,1/2)}-1\ \text{ on }\mathbb R/\Z,
+\]
+and expected a transition according to the Diophantine type of $\alpha$, with recurrence for large type and transience for type close to one~\cite[Section~4]{GPLN07}; the question at $x=0$ is mentioned in Problem~3 in Section~7 of Bou-Rabee and Peres~\cite{BRP26}. Br\'emont~\cite{Bre16} gave the recurrence criterion for planar walks in environments invariant by horizontal translations that~\cite[Corollary~3.7]{Bre20} restates, and showed at $x=0$ that bounded type gives recurrence and that recurrence occurs for angles of every type. In~\cite{Bre17} he gave a recurrence criterion for walks in a stratified environment in terms of the dispersion of the cumulative orientation, and in~\cite{Bre20} he proved recurrence at every phase for almost every $\alpha$~\cite[Theorem~3.2]{Bre20}, including $x=0$, and transience at almost every phase for some angles with rapidly growing partial quotients~\cite[Proposition~3.3]{Bre20}. His criterion~\cite[Corollary~3.7]{Bre20} is the probabilistic input of this paper. The type does not decide the question: by Corollary~\ref{cor:example} there are angles of type one for which the walk is recurrent at every phase and angles of type one for which it is transient at every phase.
+
+Write $\alpha=[a_0;a_1,a_2,\ldots]$ with convergents $p_k/q_k$, $q_{-1}=0$, $q_0=1$, and put
+\[
+ D_k^2=1+\sum_{\substack{0\le j<k\\ q_j\ \mathrm{odd}}}a_{j+1}^2,\qquad e_k=\1_{\{q_k\ \mathrm{odd}\}} .
+\]
+
+\begin{theorem}\label{thm:main}
+For every irrational $\alpha$ and every $x\in\mathbb R$, the walk is recurrent if
+\begin{equation}\label{eq:crit}
+ \sum_{k:\ q_k\ge3}\ \int_1^{q_{k+1}/q_k}\frac{du}{u\sqrt{D_k^2+e_ku^2}}=\infty,
+\end{equation}
+and transient otherwise.
+\end{theorem}
+
+The $k$-th term of~\eqref{eq:crit} depends only on $a_1,\dots,a_{k+1}$. Each term is at least of order
+\[
+ \frac{\log(q_{k+1}/q_k)}{\sqrt{D_k^2+e_k(q_{k+1}/q_k)^2}}
+\]
+and at most of order $\log(q_{k+1}/q_k)/D_k$.
+
+\begin{corollary}\label{cor:example}
+Let $s\ge0$, $a_1=1$ and $a_j=2\lceil j^s\rceil$ for $j\ge2$. Then for every phase the walk is recurrent if $0\le s\le 1/2$ and transient if $s>1/2$.
+\end{corollary}
+
+\begin{proof}
+All $q_j$ are odd: $q_0=q_1=1$, and $q_{j+1}=a_{j+1}q_j+q_{j-1}$ with $a_{j+1}$ even. So $e_k=1$, $D_k^2\asymp k^{2s+1}$ and $q_{k+1}/q_k\asymp k^s$ (bounded above and away from one when $s=0$). On the range of integration $u\le q_{k+1}/q_k\lesssim k^s\lesssim D_k$, so the square root is comparable to $D_k$, and the $k$-th term is comparable to $\log(q_{k+1}/q_k)/D_k$, that is to $(\log k)\,k^{-s-1/2}$ for $s>0$ and to $k^{-1/2}$ for $s=0$. The series diverges exactly when $s\le1/2$.
+\end{proof}
+
+The proof has a deterministic and a probabilistic part. The deterministic part (Sections~\ref{sec:dispersion} and~\ref{sec:fourier}) estimates, uniformly in the phase, the dispersion function of the cumulative orientation by comparison with the periodic orientation given by a convergent, and computes the variance of that periodic word by finite Fourier analysis. The probabilistic part is Br\'emont's criterion (Section~\ref{sec:proof}).
+
+\section{Br\'emont's criterion}\label{sec:bremont}
+
+Let $F_0=0$ and $F_{\ell+1}-F_\ell=\epsilon_\ell$ for $\ell\in\Z$. For $N\ge1$ set
+\[
+ \phi(N)^2=N^2+\sum_{-N\le i<j\le N}(F_i-F_j)^2,\qquad \phi_+(N)^2=N^2+\sum_{\substack{-N\le i<j\le N\\ ij\ge0}}(F_i-F_j)^2 .
+\]
+Br\'emont's dispersion functions~\cite[Section~3]{Bre20} are comparable with these, within a factor of two that comes from the normalization of the walk (horizontal probability $1/3$, vertical $2/3$). For a list $z$ of $n$ numbers we use $\sum_{i<j}(z_i-z_j)^2=n^2\operatorname{Var}(z)$, the variance of a uniformly chosen entry.
+
+\begin{proposition}[{a consequence of~\cite[Corollary~3.7]{Bre20}}]\label{prop:bremont}
+If $\phi_+(N)\asymp\phi(N)$ for all large $N$, then the walk is recurrent if and only if $\sum_{\ell\ge1}\phi^{-1}(\ell)/\ell^2=\infty$.
+\end{proposition}
+
+\begin{proof}
+By~\cite[Corollary~3.7]{Bre20} the generalized inverses $\phi^{-1}$ and $\phi_+^{-1}$ have dominated variation, and the walk is recurrent if and only if $\sum_n n^{-2}\phi^{-1}(n)^2/\phi_+^{-1}(n)=\infty$. If $c\,\phi\le\phi_+\le\phi$, then $\phi^{-1}(y)\le\phi_+^{-1}(y)\le\phi^{-1}(y/c)\le C\phi^{-1}(y)$, the last step by dominated variation, so $\phi^{-1}(n)^2/\phi_+^{-1}(n)\asymp\phi^{-1}(n)$.
+\end{proof}
+
+\begin{lemma}\label{lem:series}
+$\sum_{\ell\ge1}\phi^{-1}(\ell)/\ell^2=\infty$ if and only if $\sum_{N\ge1}1/\phi(N)=\infty$.
+\end{lemma}
+
+\begin{proof}
+$\phi$ is nondecreasing with $\phi(N)\ge N$, and $\phi^{-1}(\ell)$ is, up to a bounded shift, the number of $N\ge1$ with $\phi(N)\le\ell$. Interchanging the nonnegative sums, $\sum_\ell\phi^{-1}(\ell)\ell^{-2}=\sum_N\sum_{\ell\ge\phi(N)}\ell^{-2}+O(1)$, and $\sum_{\ell\ge\lceil y\rceil}\ell^{-2}\asymp1/y$ for $y\ge1$.
+\end{proof}
+
+\section{The dispersion function}\label{sec:dispersion}
+
+Fix $k$ with $Q=q_k\ge3$, write $P=p_k$, $Q'=q_{k+1}$, and take $Q\le N<Q'$. The rational signs $w_b=f(bP/Q)$, $b\in\Z/Q\Z$, form a periodic word whose sum $s$ is $0$ for even $Q$ and $1$ for odd $Q$. Let $U(0)=0$, $U(b+1)-U(b)=w_b-s/Q$, extended periodically, and let $\sigma_Q^2$ be the variance of $U(0),\dots,U(Q-1)$ under the uniform measure.
+
+\begin{proposition}\label{prop:dispersion}
+Uniformly in $x$ and $\alpha$,
+\begin{equation}\label{eq:disp}
+ \phi_+(N)\asymp\phi(N)\asymp N\sqrt{1+\sigma_Q^2+\1_{\{Q\ \mathrm{odd}\}}(N/Q)^2}\qquad(Q=q_k\le N<q_{k+1}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\delta=\alpha-P/Q$, so $|\delta|<1/(QQ')$, and choose $h$ with $hP\equiv\lfloor Q\{x\}\rfloor\pmod Q$. Split times into blocks $jQ+b$, $0\le b<Q$, and put $c_j=F_{jQ}$. For every block meeting $[-N,N]$,
+\begin{equation}\label{eq:block}
+ F_{jQ+b}=c_j+U(h+b)-U(h)+O(1).
+\end{equation}
+Indeed, on such a block the true arguments $x+(jQ+b)\alpha$ differ from the grid points $x_0+(h+b)P/Q$ modulo one, for a suitable $x_0$, by at most $1/Q+(N+2Q)|\delta|\le4/Q$, so the signs can differ only at residues within $4/Q$ of $0$ or $1/2$, a bounded number; each such residue occurs at most once in a prefix of the block, and replacing $w_b$ by $w_b-s/Q$ changes a prefix by at most one. The same argument applied to whole blocks shows $|c_{j+1}-c_j|=O(1)$.
+
+For odd $Q$ this gives $|c_j|\lesssim1+N/Q$ on the relevant blocks. For even $Q$ we have $|c_j|\lesssim1$: the balanced rational word sums to zero at every phase $z$, since exactly $Q/2$ of the points $z+i/Q$ lie in $[0,1/2)$; inside a block the points carry an additional drift of less than $\eta=Q|\delta|$, so the sum over a full block is zero unless some point lies within $\eta$ of $0$ or $1/2$, that is, unless the phase $x+jQ\delta$ lies within $\eta$ of $Q^{-1}\Z$. The phases $x+jQ\delta$ for the relevant $j$ form an arithmetic progression of step $\eta$ in an interval of length at most $(2N/Q+4)\eta\le6/Q$, so only a bounded number of grid points are within $\eta$ of it, each near at most three of its terms; hence only a bounded number of full blocks have nonzero sum. This includes phases at a discontinuity.
+
+\emph{Upper bound.} Subtract the constant $\bar U-U(h)$, where $\bar U$ is the mean of $U$, in~\eqref{eq:block}. Over each block, even over a partial one, $\sum_b|U(h+b)-\bar U|^2\le Q\sigma_Q^2$, there are $O(N/Q)$ blocks, and the bounds on $c_j$ control the block constants. This bounds $\phi(N)^2$ by a constant times $N^2(1+\sigma_Q^2+\1_{\{Q\ \mathrm{odd}\}}(N/Q)^2)$.
+
+\emph{Lower bound.} The $\lfloor N/Q\rfloor$ complete blocks in $[0,N)$ cover at least half of it. In each, by~\eqref{eq:block} and the triangle inequality in normalized $\ell^2$, the standard deviation is at least $\sigma_Q-C$. By the law of total variance the variance over $[0,N)$ is at least $\frac12(\sigma_Q-C)_+^2$, and with the term $N^2$ this gives $\phi_+(N)\gtrsim N\sqrt{1+\sigma_Q^2}$. For odd $Q$ let $m=\lfloor N/Q\rfloor$. As words of length $Q$, the $m$ complete positive blocks form a bounded number of runs of identical words: the argument of a fixed residue $b$ moves by less than $1/Q$ across these blocks, so only the boundedly many residues whose grid points are within $2/Q$ of a discontinuity can change, each at most once. Take the longest run, of length $L\ge cm$. Its common word has odd length, so its sum $d$ satisfies $|d|\ge1$, and on the run the heights are $c+jd+u_b$ for $0\le j<L$, $0\le b<Q$, where $u$ is the prefix sum of the common word. Under the uniform measure on $(j,b)$, a product measure, the variance is at least $\operatorname{Var}(jd)\ge(L^2-1)/12$. Since the run occupies a fixed fraction of $[0,N)$, $\phi_+(N)\gtrsim Nm$ when $m$ is large; for bounded $m$ use $\phi_+(N)\ge N$. This proves~\eqref{eq:disp}.
+\end{proof}
+
+\section{The variance of the rational word}\label{sec:fourier}
+
+\begin{proposition}\label{prop:variance}
+$1+\sigma_Q^2\asymp D_k^2$ for $Q=q_k\ge3$.
+\end{proposition}
+
+\begin{proof}
+Write $L=\lceil Q/2\rceil$ and $\theta=P/Q$. The word $w$ is the indicator, with signs, of $L$ consecutive residues of the multiples of $P$; at a nonzero frequency its discrete Fourier coefficient has modulus $2|\sin(\pi vL/Q)|/(Q|\sin(\pi v/Q)|)$, where frequencies are labelled by $vP\bmod Q$, and inverting the first difference divides this modulus by $2|\sin(\pi vP/Q)|$. Parseval's identity for the centred primitive $U$ gives
+\begin{equation}\label{eq:parseval}
+ \sigma_Q^2=\frac1{Q^2}\sum_{v=1}^{Q-1}\frac{\sin^2(\pi vL/Q)}{\sin^2(\pi v/Q)\sin^2(\pi vP/Q)} .
+\end{equation}
+Write $\|t\|$ for the distance to the nearest integer; by symmetry it suffices to take $1\le v\le Q/2$. For even $Q$ only odd $v$ contribute. For odd $Q$, the numerator is $\cos^2(\pi v/(2Q))\ge1/2$ for odd $v$ and $\sin^2(\pi v/(2Q))$ for even $v$, so the even frequencies contribute at most $CQ^{-2}\sum_{v=1}^{Q-1}\|vP/Q\|^{-2}=O(1)$, since multiplication by $P$ permutes the nonzero residues. Hence $1+\sigma_Q^2$ is comparable to
+\begin{equation}\label{eq:odd}
+ 1+\sum_{\substack{1\le v\le Q/2\\ v\ \mathrm{odd}}}\frac1{v^2\|v\theta\|^2}.
+\end{equation}
+We use the finite continued fraction $\theta=[0;a_1,\dots,a_k]$, for which $|\theta-p_j/q_j|\le1/(q_jq_{j+1})$ and $\|v\theta\|\ge1/(q_j+q_{j+1})$ for $0<v<q_{j+1}$, $j<k$; for $j=k-1$ the latter also follows from the spacing $1/Q$ of the grid.
+
+\emph{Lower bound.} The odd denominators $v=q_j\le Q/2$ with $j<k$ satisfy $\|q_j\theta\|\le1/q_{j+1}$, so each contributes at least $a_{j+1}^2$ (a repeated initial denominator changes only a constant factor). Only $q_{k-1}$ can exceed $Q/2$, in which case $a_k=1$ and the leading $1$ in~\eqref{eq:odd} accounts for it.
+
+\emph{Upper bound.} Group $v$ into $q_j\le v<q_{j+1}$, $0\le j<k$. For $v\ge q_{j+1}/2$ the points $v\theta$ are $1/(2q_{j+1})$-separated and at distance at least $1/(2q_{j+1})$ from $0$, so $\sum\|v\theta\|^{-2}\lesssim q_{j+1}^2$ and, with $v^{-2}\le4/q_{j+1}^2$, this part is $O(1)$. For $q_j\le v<q_{j+1}/2$ write $v=bq_j+r$ with $b\ge1$ and $0\le r<q_j$. If $r\ne0$, replacing $\theta$ by $p_j/q_j$ changes $v\theta$ by at most $1/(2q_j)$, so $\|v\theta\|\ge\|rp_j/q_j\|/2$; summing over $r$ at fixed $b$ gives at most $C/b^2$, and summing over $b$ a constant. If $r=0$, $v$ is odd only when $q_j$ is odd; then $\|bq_j\theta\|=b|q_j\theta-p_j|\ge b/(q_j+q_{j+1})$, and the terms sum to at most $C(1+a_{j+1})^2\sum_bb^{-4}$. Hence~\eqref{eq:odd} is at most $C(k+D_k^2)$. Consecutive denominators are coprime, so at least $\lfloor k/2\rfloor$ of $q_0,\dots,q_{k-1}$ are odd and $k\lesssim D_k^2$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+By Proposition~\ref{prop:dispersion}, $\phi_+\asymp\phi$ at all large $N$, uniformly in the phase, so Proposition~\ref{prop:bremont} and Lemma~\ref{lem:series} show that the walk is recurrent if and only if $\sum_N1/\phi(N)=\infty$. By Propositions~\ref{prop:dispersion} and~\ref{prop:variance}, on $q_k\le N<q_{k+1}$ the summand $1/\phi(N)$ is comparable to $g_k(N)=1/\big(N\sqrt{D_k^2+e_k(N/q_k)^2}\big)$, which is decreasing in $N$. The sum of $g_k$ over $q_k\le N<q_{k+1}$ differs from $\int_{q_k}^{q_{k+1}}g_k$ by at most $1/q_k$, and $\sum_k1/q_k<\infty$ because $q_{k+2}\ge2q_k$. The substitution $u=N/q_k$ turns $\int_{q_k}^{q_{k+1}}g_k$ into the $k$-th term of~\eqref{eq:crit}. \qed
+
+\begin{remark}
+Theorem~\ref{thm:main} decides every irrational angle and every phase, in particular the phase $x=0$ of the question in~\cite{GPLN07,BRP26}. For almost every $\alpha$, recurrence at every phase was proved by Br\'emont~\cite[Theorem~3.2]{Bre20}.
+\end{remark}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+This paper uses no data and no code.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main}, Corollary~\ref{cor:example} and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The probabilistic criterion this work rests on is due to Br\'emont~\cite{Bre17,Bre20}, and the question to Guillotin-Plantard and Le Ny~\cite{GPLN07}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{BRP26}
+A.~Bou-Rabee and Y.~Peres,
+\emph{The randomly oriented Manhattan lattice in 2D is transient},
+arXiv:2609.07621 (2026).
+
+\bibitem{Bre16}
+J.~Br\'emont,
+\emph{On planar random walks in environments invariant by horizontal translations},
+Markov Process.\ Related Fields \textbf{22} (2016), 267--310. \url{https://hal.science/hal-01113764}
+
+\bibitem{Bre17}
+J.~Br\'emont,
+\emph{Markov chains in a stratified environment},
+ALEA Lat.\ Am.\ J.\ Probab.\ Math.\ Stat.\ \textbf{14} (2017), 751--798. \url{https://doi.org/10.30757/ALEA.v14-36}
+
+\bibitem{Bre20}
+J.~Br\'emont,
+\emph{Planar random walk in a stratified quasi-periodic environment},
+Markov Process.\ Related Fields \textbf{27} (2021), 755--788; arXiv:2007.01573.
+
+\bibitem{CP03}
+M.~Campanino and D.~Petritis,
+\emph{Random walks on randomly oriented lattices},
+Markov Process.\ Related Fields \textbf{9} (2003), 391--412; arXiv:math/0111305.
+
+\bibitem{GPLN07}
+N.~Guillotin-Plantard and A.~Le Ny,
+\emph{Transient random walks on 2D-oriented lattices},
+Teor.\ Veroyatn.\ Primen.\ \textbf{52} (2007), 815--826; Theory Probab.\ Appl.\ \textbf{52} (2008), 699--711; arXiv:math/0601102. \url{https://doi.org/10.4213/tvp1651}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
